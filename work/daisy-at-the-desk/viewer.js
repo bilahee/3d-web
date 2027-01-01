@@ -2,7 +2,12 @@
  const stage=document.getElementById('stage'), loading=document.getElementById('loading');
  const replay=document.getElementById('replay'), pause=document.getElementById('pause'), reset=document.getElementById('reset');
  const embedded=document.documentElement.classList.contains('embedded');
- const fail=(err)=>{console.error(err);loading.hidden=false;loading.textContent='The 3D room could not load on this device. Please try another browser.'};
+ const fail=(err)=>{
+  console.error(err);loading.hidden=false;loading.textContent='';
+  loading.classList.add('still-fallback');
+  const img=document.createElement('img');img.src='preview.jpg';img.alt='Rendered preview of the Daisy at the Desk 3D room';loading.appendChild(img);
+  if(!embedded){const p=document.createElement('p');p.textContent='Still preview · Interactive 3D requires WebGL. Try this page on another browser or device.';loading.appendChild(p)}
+ };
  try{
   const T=window.THREE;
   if(!T||!T.GLTFLoader||!T.OrbitControls)throw Error('3D libraries unavailable');
